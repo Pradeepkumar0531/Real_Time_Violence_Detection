@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/# Add your test video file
+cp /path/to/your/video.mp4 /home/user/Violence-Detection/Videos/test_video.mp4
+
+# Then run the test
+source venv/bin/activate
+python Backend/test_detector.py
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+
+# Video files
+Videos/*.mp4
+Videos/*.avi
+Videos/*.mov
+Videos/*.mkv
+!Videos/.gitkeep
+
+# Model files
+Backend/model/*.h5
+!Backend/model/.gitkeep
+
+# Temporary files
+temp_video.mp4
+*.tmp
+
+# Streamlit cache
+.streamlit/
+.cache/
