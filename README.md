@@ -1,219 +1,197 @@
-# Violence Detection System
+# Violence Detection System with Real-Time Graph and SMS Alert
 
-A real-time violence detection system using deep learning (VideoMAE) with video processing and SMS alert capabilities.
+An AI-powered surveillance system that detects violent activities from video streams in real time and automatically sends alerts when suspicious behavior is detected.
 
-## 📋 Project Structure
+This project combines Computer Vision, Deep Learning, Real-Time Visualization, and Alert Automation to simulate an intelligent CCTV monitoring system.
 
-```
-Violence-Detection/
-├── Backend/
-│   ├── detector.py           # Hugging Face VideoMAE-based violence detector
-│   ├── sms_alert.py          # Twilio SMS alert module
-│   ├── video_processing.py   # OpenCV video frame processor
-│   ├── test_detector.py      # CLI test script
-│   └── model/                # (Empty - model auto-downloaded from HF)
-├── Frontend/
-│   └── app.py                # Streamlit web dashboard
-├── Videos/                   # Sample test videos
-└── requirements.txt          # Python dependencies
-```
+📌 Project Overview
 
-## 🚀 Quick Start
+Traditional CCTV systems require continuous human monitoring and often fail to respond quickly to incidents.
 
-### 1. Install Dependencies
+This project introduces a Real-Time Violence Detection System that:
 
-```bash
+Processes video streams continuously
+Detects violent activities using a deep learning model
+Generates a live violence probability graph
+Sends SMS alerts automatically when violence exceeds a threshold
+
+The system is designed as a prototype for smart surveillance environments.
+
+✨ Features
+
+✅ Real-time violence detection from video input
+✅ Violence probability scoring (0–1 scale)
+✅ Live graph visualization synchronized with video playback
+✅ Automated SMS alerts using threshold-based triggering
+✅ Interactive frontend dashboard
+✅ Deep learning–based video understanding
+
+🏗️ System Architecture
+
+Video Input
+     ↓
+Frame Extraction (OpenCV)
+     ↓
+VideoMAE Violence Detection Model
+     ↓
+Violence Probability Score
+     ↓
+Real-Time Graph Visualization
+     ↓
+Threshold Evaluation
+     ↓
+SMS Alert System
+
+🧠 Tech Stack
+
+Frontend
+React
+Chart.js
+
+Backend
+Python
+FastAPI
+
+Deep Learning
+TensorFlow
+Hugging Face Transformers
+VideoMAE
+
+Computer Vision
+OpenCV
+NumPy
+
+Dataset
+RWF-2000 Violence Detection Dataset
+
+Alert System
+Twilio SMS API
+
+📊 Model Information
+Model Used
+VideoMAE (Fine-tuned)
+
+Detection Output
+0.0 – 0.70 = Non violence 
+0.71 - 1.0 = Violence 
+
+⚙️ Installation
+Clone Repository
+git clone https://github.com/Pradeepkumar0531/Real_Time_Violence_Detection
+cd Real-time violence detection 
+
+Backend Setup
 pip install -r requirements.txt
-```
 
-### 2. Setup Twilio (for SMS alerts)
+Run backend:
 
-Set environment variables:
-```bash
-export TWILIO_ACCOUNT_SID="your_account_sid"
-export TWILIO_AUTH_TOKEN="your_auth_token"
-export TWILIO_PHONE_NUMBER="+1234567890"
-export TEST_PHONE_NUMBER="+1987654321"  # Recipient number
+uvicorn main:app --reload
+Frontend Setup
+cd frontend
 
-### Requirements
-- **Disk Space**: ~2GB for model download
-- **GPU (optional)**: CUDA 11.8+ for faster processing
-- **Bandwidth**: Initial model download (one-time)
-- **Python**: 3.8 or higher
-```
+npm install
 
-### 3. Model Setup
+npm run dev
+▶️ Running the Project
 
-The system uses the **VideoMAE crime detector** model from Hugging Face:
-- **Model**: `Nikeytas/videomae-crime-detector-ultra-v1`
-- **Auto-download**: On first run, the model (~2GB) is automatically downloaded
-- **Cached**: Subsequent runs use the cached version for faster startup
-- **No configuration needed!**
+Start backend:
 
-### 4. Run Tests
+uvicorn main:app --reload
 
-**CLI Test:**
-```bash
-cd Backend
-python test_detector.py ../Videos/test_video.mp4
-```
+Start frontend:
 
-**Streamlit Web Dashboard:**
-```bash
-cd Frontend
-streamlit run app.py
-```
+npm run dev
 
-## 📦 Module Documentation
+Open:
 
-### Backend/detector.py
-- **ViolenceDetector**: Main detection class
-- `preprocess_frames()`: Resizes frames to 224x224 and normalizes to [0,1]
-- `predict_violence()`: Predicts violence score for 16-frame sequence
-- Model expects input: `(batch=1, frames=16, height=224, width=224, channels=3)`
+http://localhost:5173
 
-### Backend/sms_alert.py
-- **SMSAlertManager**: Manages SMS alerts via Twilio
-- `send_sms()`: Sends alert message (only once per session)
-- Message: "⚠ Violence detected in CCTV feed!"
-- Credentials from environment variables
+Upload or stream video and monitor live violence detection.
 
-### Backend/video_processing.py
-- **VideoProcessor**: Handles video I/O and frame management
-- `process_video()`: Generator yielding (frame, score) tuples
-- Maintains sliding window of 16 frames
-- Calls prediction function only when ready
+📈 Real-Time Graph
 
-### Backend/test_detector.py
-- Validates entire pipeline
-- Displays video with score overlay (Red: >0.75, Green: ≤0.75)
-- Prints frame statistics and detection summary
-- Press 'q' to exit
+The frontend displays:
 
-### Frontend/app.py
-- Streamlit-based web dashboard
-- Video upload and real-time processing
-- Interactive Plotly graph of violence scores
-- Dynamic alerts and SMS integration
-- Configuration panel for threshold and playback speed
+Live violence probability
+Dynamic threshold line
+Alert status
 
-## ⚙️ Configuration
+Example:
 
-### Detection Threshold
-- Default: 0.75
-- Score > 0.75 triggers alerts
-- Adjustable in Streamlit app
+Violence Score
 
-### Sliding Window
-- Frame window size: 16 frames
-- Predictions made after 16 frames collected
-- Windows slide by 1 frame each iteration
+1.0 |          /\ ⚠
+0.8 |         /  \
+0.6 |________/    \____
+0.4 |
+0.2 |
+📩 SMS Alert Workflow
+Violence Score > Threshold
+            ↓
+Trigger Twilio API
+            ↓
+SMS Notification Sent
 
-## 📊 Output Metrics
+Example Alert:
 
-- **Frame Index**: Sequential frame number
-- **Violence Score**: Float (0.0 to 1.0)
-- **Detection Status**: VIOLENCE DETECTED when score > 0.75
-- **Summary Statistics**: Total frames, violence count, max/avg scores
+⚠ ALERT: Violent activity detected in monitored video feed.
+Immediate attention required.
+🧪 Testing
 
-## 🔔 Alert System
+Test scenarios:
 
-### SMS Alerts
-- Triggered when violence score > 0.75
-- Sent only once per session
-- Requires Twilio credentials
+Normal walking videos
+Discussion scenes
+Simulated fight videos
+High-motion videos
 
-### Visual Alerts
-- Streamlit web app displays alert messages
-- Red frame overlay when violence detected
-- Real-time score updates
+Key Observations:
 
-## 🛠️ Development Notes
+High Recall for Violence (92%)
 
-### Model Integration
-The `ViolenceDetector` class expects a TensorFlow .h5 model. Ensure:
-1. Model accepts 5D tensor input `(1, 16, 224, 224, 3)`
-2. Model outputs single float between 0-1
-3. Model is compatible with TensorFlow 2.14.0
+       → Most violent events are successfully detected
 
-### Sliding Window Logic
-- Frames are collected in a deque with maxlen=16
-- When deque fills (16 frames), prediction is triggered
-- Window slides by 1 frame as new frames are read
-- Early frames (0-15) won't trigger predictions
+False Positives Present (79 cases)
 
-### Error Handling
-- Missing model file: Warning logged, requests return 0.0 score
-- Missing SMS credentials: SMS disabled with warning
-- Video read errors: Caught and reported per frame
-- Graceful degradation for all failures
+       → Some normal activities are misclassified as violence
 
-## 📝 Example Usage
+Low Missed Violence (17 cases)
 
-### CLI Test
-```python
-from detector import initialize_detector, predict_violence
-from video_processing import process_video
-from sms_alert import initialize_sms, send_sms
+       → Critical events are rarely missed
 
-# Initialize
-initialize_detector()
-initialize_sms()
 
-# Process video
-for frame, score in process_video("video.mp4", predict_violence):
-    if score > 0.75:
-        print(f"Violence detected! Score: {score}")
-        send_sms("+1234567890")
-```
 
-### Web App
-```bash
-streamlit run Frontend/app.py
-```
-Then open browser and:
-1. Upload a video file
-2. Configure detection threshold
-3. Enter phone number (optional)
-4. Click "Start Detection"
 
-## 🐛 Troubleshooting
+Model Performance:
 
-### Model Not Loading
-- Check internet connection (needed for first download)
-- Verify disk space (~2GB available)
-- Check Hugging Face authentication (usually not needed for public models)
-- Try deleting cache: `rm -rf ~/.cache/huggingface/hub/`
-- Check PyTorch/transformers installation: `python -c "import torch, transformers; print('OK')"`
+Accuracy: 76%
 
-### GPU Not Being Used
-- Install CUDA-enabled PyTorch: `pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118`
-- Verify GPU access: `python -c "import torch; print(torch.cuda.is_available())"`
+F1-Score:
 
-### SMS Not Sending
-- Verify Twilio credentials are set
-- Check phone numbers include country code (+1, +44, etc.)
-- Ensure account has credits
+Violence: 0.79
 
-### Video Processing Issues
-- Check video format is supported (.mp4, .avi, .mov, .mkv)
-- Verify video file permissions
-- Check sufficient disk space for temporary files
+Non-Violence: 0.72
 
-## 📄 Requirements
 
-- **Python 3.8+**
-- **TensorFlow 2.14.0**: Deep learning framework
-- **OpenCV 4.8.1**: Video processing
-- **Streamlit 1.28.0**: Web dashboard
-- **Plotly 5.17.0**: Interactive graphs
-- **Twilio 8.10.0**: SMS alerts
-- **NumPy 1.24.3**: Numerical operations
 
-## 📜 License
 
-Specify your license here.
+Confusion Matrix Summary:
 
-## 👥 Support
+TP (Violence detected correctly): 183
 
-For issues or questions, please create an issue or contact the development team.
+TN (Non-violence correct): 121
+
+FP (False alarms): 79
+
+FN (Missed violence): 17
+
+🔮 Future Improvements
+Support live CCTV streams
+Edge deployment
+Multi-camera monitoring
+Face recognition integration
+Email and push notifications
+Improved detection using larger datasets
+
+📄 License
+This project is developed for academic and educational purposes.
